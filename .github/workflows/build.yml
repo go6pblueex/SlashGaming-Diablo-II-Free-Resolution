@@ -12,11 +12,8 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install NASM
-        run: choco install nasm -y --no-progress
-
       - name: Configure CMake
-        run: cmake -B build -A Win32
+        run: cmake -B build -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
       - name: Build Release
         run: cmake --build build --config Release
@@ -26,3 +23,4 @@ jobs:
         with:
           name: SGD2FreeRes-Custom
           path: "build/**/Release/SGD2FreeRes.dll"
+
