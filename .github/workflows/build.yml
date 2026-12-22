@@ -1,0 +1,28 @@
+name: Build SGD2FreeRes
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install NASM
+        run: choco install nasm -y --no-progress
+
+      - name: Configure CMake
+        run: cmake -B build -A Win32
+
+      - name: Build Release
+        run: cmake --build build --config Release
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: SGD2FreeRes-Custom
+          path: "build/**/Release/SGD2FreeRes.dll"
