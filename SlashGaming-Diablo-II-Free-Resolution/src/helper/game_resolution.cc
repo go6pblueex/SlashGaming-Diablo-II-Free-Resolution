@@ -344,12 +344,8 @@ static const std::vector<Resolution>& GetResolutionsFromIpV4(
 }
 
 const std::vector<Resolution>& SelectLocalOrOnlineResolutions() {
-  if (d2::d2client::GetGameType() == ::d2::ClientGameType::kBattleNetJoin) {
-    return GetResolutionsFromIpV4(d2::bnclient::GetGatewayIpV4Address());
-  } else {
-    return config::GetIngameResolutions();
+      return config::GetIngameResolutions();
   }
-}
 
 const std::set<Resolution>& GetStandardResolutions() {
   static std::once_flag init_once_flag;
