@@ -10,18 +10,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          path: s
           submodules: recursive
 
       - name: Configure CMake
-        run: cmake -B build -A Win32 "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+        run: cmake -S s -B b -A Win32 "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
       - name: Build Release
-        run: cmake --build build --config Release --target SGD2FreeRes
+        run: cmake --build b --config Release --target SGD2FreeRes
 
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
           name: SGD2FreeRes-Custom
-          path: "build/**/Release/SGD2FreeRes.dll"
+          path: "b/**/Release/SGD2FreeRes.dll"
+
 
 
