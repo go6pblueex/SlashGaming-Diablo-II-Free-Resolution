@@ -16,6 +16,7 @@ jobs:
         shell: cmd
         run: |
           subst S: .
+          powershell -Command "(Get-Content 'S:\SlashGaming-Diablo-II-Free-Resolution\resource\resource.rc') -replace '.*slashgaming_game_loader\.ico.*', '' | Set-Content 'S:\SlashGaming-Diablo-II-Free-Resolution\resource\resource.rc'"
           cmake -S S:\ -B S:\b -A Win32 "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
           cmake --build S:\b --config Release --target SGD2FreeRes
 
@@ -24,6 +25,7 @@ jobs:
         with:
           name: SGD2FreeRes-Custom
           path: "b/**/Release/SGD2FreeRes.dll"
+
 
 
 
